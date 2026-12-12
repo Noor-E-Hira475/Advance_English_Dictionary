@@ -58,4 +58,11 @@
     <color name="quiz_option_bg">#FFFFFF</color>
     <color name="quiz_option_stroke">#E0E0E0</color>
     <color name="quiz_text_question">#212121</color>
+
+    <!-- translation colors -->
+    <color name="navy">#172B4D</color>
+    <color name="gray">#7A8493</color>
+    <color name="white">#FFFFFF</color>
+
+
 </resources>
