@@ -1,3 +1,4 @@
+
 package com.example.advanceenglishdictionary.viewmodel
 
 import android.app.Application
@@ -25,8 +26,35 @@ class WordDetailViewModel(application: Application) : AndroidViewModel(applicati
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> get() = _isLoading
 
+    // Load a specific word using its ID
     fun loadWordDetail(idRef: Int) {
+        loadWord(idRef)
+    }
+
+    // Load a randomly selected word
+    fun loadRandomWord() {
         _isLoading.value = true
+
+        viewModelScope.launch(Dispatchers.IO) {
+            val key = dao.getRandomWord()
+
+            val descList = if (key != null) {
+                dao.getWordDescriptions(key.idRef)
+            } else {
+                emptyList()
+            }
+
+            withContext(Dispatchers.Main) {
+                _wordKey.value = key
+                _descriptions.value = descList
+                _isLoading.value = false
+            }
+        }
+    }
+
+    private fun loadWord(idRef: Int) {
+        _isLoading.value = true
+
         viewModelScope.launch(Dispatchers.IO) {
             val key = dao.getWordById(idRef)
             val descList = dao.getWordDescriptions(idRef)

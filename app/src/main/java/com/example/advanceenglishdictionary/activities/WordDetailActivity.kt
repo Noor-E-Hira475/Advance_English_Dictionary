@@ -61,7 +61,7 @@ class WordDetailActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         if (idRef != -1) {
             viewModel.loadWordDetail(idRef)
         } else {
-            binding.tvEmptyDefinitions.visibility = View.VISIBLE
+            viewModel.loadRandomWord()
         }
     }
 

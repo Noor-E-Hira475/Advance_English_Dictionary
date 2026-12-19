@@ -132,4 +132,30 @@ class DictionaryDao(context: Context) {
             also = getStringOrNull("also")
         )
     }
+
+    fun getRandomWord(): WordKey? {
+        val db = dbHelper.openDatabase()
+
+        return try {
+            val cursor = db.rawQuery(
+                """
+            SELECT _idref, word, wordasID
+            FROM keys
+            ORDER BY RANDOM()
+            LIMIT 1
+            """.trimIndent(),
+                null
+            )
+
+            cursor.use {
+                if (it.moveToFirst()) it.toWordKey() else null
+            }
+
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        } finally {
+            db.close()
+        }
+    }
 }
